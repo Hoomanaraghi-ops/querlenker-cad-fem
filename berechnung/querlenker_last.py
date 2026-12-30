@@ -43,12 +43,19 @@ def cases(P):
     a=0.7
     Fz_c=Fz_stat+W*P['h']/P['L']*a/2+P['m']*g*a*P['h']/P['s']*P['eps_v']
     res=np.hypot(a,a); Fx_c=-Fz_c*a/res; Fy_c=-Fz_c*a/res
+    # Zusatzfaelle mit Laengskraft nach vorn (+x)
+    # LF5 Rueckwaertsbremsen: Achslastverlagerung nach hinten, mu=ax
+    Fz_r=W*(P['psi_v']-P['h']/P['L']*P['ax'])/2
+    Fx_r=P['ax']*Fz_r
+    # LF6 Kantenstoss rueckwaerts: LF3 mit gespiegelter Laengskraft
     return {
       'LF0 statisch (1g)':(0,0,Fz_stat),
       'LF1 Bremsen':(Fx_b,0,Fz_b),
       'LF2 Kurve (aussen)':(0,Fy_k,Fz_k),
       'LF3 Schlagloch':(Fx_p,0,Fz_p),
-      'LF4 Kurvenbremsen':(Fx_c,Fy_c,Fz_c)}
+      'LF4 Kurvenbremsen':(Fx_c,Fy_c,Fz_c),
+      'LF5 Rueckwaertsbremsen':(Fx_r,0,Fz_r),
+      'LF6 Kantenstoss rueckwaerts':(-Fx_p,0,Fz_p)}
 def solve(F):
     # Knoten BJ: Querlenker = 2 Stabkraefte (BJ->VL, BJ->HL), Spurstange = 1 Stab, Federbein-Kopf = 3 Komponenten
     Fc=np.array(F,float)

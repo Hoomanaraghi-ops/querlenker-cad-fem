@@ -1,5 +1,6 @@
 import traceback
-OUT = r"C:\Querlenker\03_Ansys\v3_1"
+import os
+OUT = os.path.join(os.environ.get("QUERLENKER_DIR", r"C:\Querlenker"), r"03_Ansys\v3_1")
 def L(s):
     f = open(OUT + r"\netz2_log.txt", "a"); f.write(str(s) + "\n"); f.close()
 try:

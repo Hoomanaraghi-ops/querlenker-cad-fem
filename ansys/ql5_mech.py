@@ -1,6 +1,7 @@
 import math, traceback
 import System
-OUT = r"C:\Querlenker\03_Ansys\v3_1"
+import os
+OUT = os.path.join(os.environ.get("QUERLENKER_DIR", r"C:\Querlenker"), r"03_Ansys\v3_1")
 def L(s):
     f = open(OUT + r"\v3_1_log.txt", "a"); f.write(str(s) + "\n"); f.close()
 mm = lambda v: Quantity("%s [mm]" % v)

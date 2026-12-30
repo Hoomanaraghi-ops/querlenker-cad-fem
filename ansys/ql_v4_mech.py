@@ -1,6 +1,7 @@
 import math, traceback, codecs
 import System
-OUT = r"C:\Querlenker\03_Ansys\v4_7"
+import os
+OUT = os.path.join(os.environ.get("QUERLENKER_DIR", r"C:\Querlenker"), r"03_Ansys\v4_7")
 def L(s):
     f = codecs.open(OUT + r"\v4_7a_log.txt", "a", "utf-8")
     try: f.write(u"%s\n" % s)

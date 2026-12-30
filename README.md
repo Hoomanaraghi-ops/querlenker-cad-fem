@@ -142,4 +142,22 @@ Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Rad
 | `zeichnung/` | Zeichnung als PDF und PNG |
 | `bilder/` | Ergebnisbilder |
 
-Die Pfade in den Skripten (`C:\Querlenker\...`) sind an die eigene Umgebung anzupassen.
+## Reproduzierbarkeit
+
+**Lastfälle (ohne Ansys):** benötigt Python 3 mit NumPy.
+
+```
+cd berechnung
+python querlenker_last.py
+```
+
+Die Ausgabe enthält LF0 bis LF6 (Fahrzeugachsen) und schreibt `ergebnis.json`. In CAD-Achsen gilt (x, y, z) = (Fx, Fz, −Fy) der Kraft auf den Lenker. Die ausgegebene Größe `FBJ` ist die Gegenkraft (Lenker auf Radträger) und hat das umgekehrte Vorzeichen.
+
+**Netzstudie und LF5/LF6 (Ansys 2027 R1 Student):**
+
+1. Arbeitsordner anlegen, Standard ist `C:\Querlenker`. Ein anderer Ort wird über die Umgebungsvariable `QUERLENKER_DIR` gesetzt.
+2. `cad/Querlenker_v3_1.STEP` nach `02_SolidWorks\` kopieren.
+3. `ansys/ql_netz_lastfaelle.py` und `ansys/ql_netz_start.wbjn` nach `03_Ansys\v3_1_netz_lf5\` kopieren.
+4. In Workbench: Datei → Skripterstellung → Skriptdatei ausführen → `ql_netz_start.wbjn`.
+
+Die übrigen Mechanical-Skripte lesen denselben Arbeitsordner, haben aber keine Startdatei im Repository. Die Umstellung auf `QUERLENKER_DIR` wurde noch nicht in Ansys getestet. Die Ansys-Exporte für die Ermüdungsrechnung sind nicht enthalten.
