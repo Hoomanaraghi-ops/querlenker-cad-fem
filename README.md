@@ -56,6 +56,28 @@ Fahrzeugdaten und Anschlusspunkte sind Annahmen und stehen in [`berechnung/querl
 |---|---|
 | ![Verformung](bilder/v31_verformung_LF1.png) | ![Beulen](bilder/v31_beulform_LF1.png) |
 
+## Studie: Schmiedeentwurf v4 aus der Topologieoptimierung
+
+v4_7 ist steifer als v3.1, aber 0,29 kg schwerer. **v3.1 bleibt der Hauptentwurf**, v4_7 ist eine Studie ohne Zeichnung.
+
+**Topologievergleich (nur Rohergebnisse, nicht geglättet und nicht nachgerechnet):** A minimale Nachgiebigkeit, B minimale Masse mit Spannungsgrenze, C zusätzlich u ≤ 0,5 mm je Komponente in LF1, D wie C mit 107 MPa. B ist nicht zusammenhängend. C und D sind praktisch gleich, die Steifigkeit bestimmt das Ergebnis. Aus C wurde die Grundform übernommen.
+
+![Topologievarianten A bis D](bilder/topo_A_bis_D.png)
+
+**Schmiedegerechte Gestaltung (Annahmen):** H-Profil, 36 × 34 mm, Steg 6 mm, 3° Aushebeschräge, R6,5 an den Augen, R8 an der Nabe, 6 mm Freistich in der hinteren Augenbohrung.
+
+| Größe | v3.1 | v4_7 |
+|---|---|---|
+| Masse [kg] | 1,409 | 1,695 |
+| σ_v max [MPa], LF1 / LF2 / LF3 / LF4 | 106,6 / 37,4 / 107,0 / 106,9 | 98,7 / 40,6 / 106,6 / 98,9 |
+| Verschiebung Traggelenk [mm] | 0,461 / 0,115 / 0,512 / 0,342 | 0,369 / 0,092 / 0,409 / 0,275 |
+| Beullastfaktor (Betrag) | 26,3 / 39,4 / 21,3 / 21,9 | 21,4 / 42,4 / 17,7 / 44,2 |
+| Ermüdungs-Auslastung B1 / B2 / B3 / B4 | 0,72 / 0,38 / 0,47 / 0,65 | 0,70 / 0,43 / 0,53 / 0,63 |
+
+Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Radien). Eine lokale Netzstudie ergibt am hinteren Auge von v4_7 etwa 103 bis 104 MPa; an einer scharfen Innenkante an der Nabe ist die Konvergenz nicht bewiesen. Für die Ermüdung wurden die Spannungen pauschal mit 1,049 hochgerechnet.
+
+![v4_7, Vergleichsspannung LF1](bilder/v4_7_mises_LF1.png)
+
 ## Fertigungszeichnung
 
 ![Zeichnung](zeichnung/Querlenker_Fertigungszeichnung_v3_1.png)
