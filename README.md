@@ -80,7 +80,7 @@ Lokale Verfeinerung mit Einflusskugeln (r = 4 mm) an vier Spannungsspitzen, sons
 | 0,5 mm | 101 548 | 99,7 | 145,7 | 155,8 | 184,4 |
 
 - **Konvergiert:** die Verschiebung am Traggelenk (0,464 mm) und die Spitze oben am hinteren Auge (ca. 100 MPa).
-- **Nicht konvergiert:** unten am hinteren Auge und an der Nabe. Das Verhalten spricht für eine Spannungssingularität an scharfen Innenkanten; für die Nabe bestätigt das die Studie v3.3 unten.
+- **Nicht konvergiert:** unten am hinteren Auge und an der Nabe. Das Verhalten spricht für eine Spannungssingularität an scharfen Innenkanten. Die Ergebnisse der Studie v3.3 stützen diese Interpretation für die Nabe.
 - Beim feinsten Netz liegt der höchste Wert bei 184 MPa (LF3, S = 1,41) bzw. 211 MPa (LF6, S = 1,23), Tendenz steigend.
 - LF2 und LF4 wurden nicht verfeinert. Die Ausrundung an der Nabe ist in der folgenden Studie v3.3 untersucht.
 
