@@ -119,6 +119,39 @@ Lineares Beulen; angegeben ist der betragsmäßig kleinste Faktor λ.
 
 Ein **negatives** Vorzeichen heißt: Diese Eigenform tritt erst bei **umgekehrter** Lastrichtung auf, z. B. bei LF1 nicht beim Bremsen, sondern bei einer 26,3-fachen Kraft in Gegenrichtung. In der angesetzten Richtung liegt der kritische Faktor dann betragsmäßig höher.
 
+## Gegenprobe: Balkenmodell in Abaqus
+
+Zusätzlich sind die beiden Schenkel von v3.1 als Balken abgebildet (Abaqus Learning Edition 2026, B31, 81 Knoten, I-Profil 34×34×5). Lagerung und Kräfte entsprechen dem Solidmodell. Das Modell beantwortet eine andere Frage: Wann versagen die Schenkel als Ganzes?
+
+**Linear**
+
+| Lastfall | u am Traggelenk [mm] | Normalkraft vorderer Schenkel [N] | Normalkraft hinterer Schenkel [N] |
+|---|---|---|---|
+| LF1 | 0,386 | +12175 | −10438 |
+| LF3 | 0,427 | +14686 | −10473 |
+| LF5 | 0,192 | −4943 | +6086 |
+| LF6 | 0,444 | −10218 | +15116 |
+
+(+ Zug, − Druck.) Bei LF1 liefert das Ansys-Solidmodell 0,461 mm statt 0,386 mm.
+
+**Nichtlinear** (Riks, Plastizität, Vorkrümmung 0,5 mm)
+
+| Lastfall | erste Plastizität λ | Tragfähigkeit λ | Verhalten im Modell |
+|---|---|---|---|
+| LF1 | 8,4–8,8 | 9,7 (Maximum, danach Abfall) | hinterer Schenkel (Druck) knickt in der Lenkerebene |
+| LF3 | 6,9–7,4 | 8,7 bei 15 mm, noch leicht steigend | vorderer Schenkel (Zug) fließt |
+| LF6 | 7,1–7,6 | 8,3 bei 15 mm, noch leicht steigend | hinterer Schenkel (Zug) fließt |
+
+![Last-Verschiebungs-Kurven](bilder/abaqus_riks.png)
+
+![Verformung und plastische Dehnung](bilder/abaqus_verformung.gif)
+
+Verformung 5-fach überhöht, grau ist die unverformte Lage. Die Farbe zeigt die plastische Vergleichsdehnung an einem Querschnittspunkt. Das letzte Bild von LF1 liegt hinter dem Maximum, daher ist λ dort kleiner als 9,7.
+
+**Grenzen:** Die Fließkurve (260 MPa bis 310 MPa bei 0,06) und die Vorkrümmung sind Annahmen. Augen und Nabe sind nicht abgebildet; dort treten die örtlichen Spannungen auf, und nach dem Solidmodell wird dort viel früher die Streckgrenze erreicht. λ ist deshalb **kein** Sicherheitsbeiwert des Bauteils.
+
+Skripte und Eingabedateien: [`abaqus/`](abaqus/), Kurvendaten: [`abaqus/ergebnisse/`](abaqus/ergebnisse/).
+
 ## Studie: Schmiedeentwurf v4 aus der Topologieoptimierung
 
 v4_7 ist steifer als v3.1, aber 0,29 kg schwerer. **v3.1 bleibt der Hauptentwurf**, v4_7 ist eine Studie ohne Zeichnung.
@@ -165,6 +198,7 @@ Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Rad
 | `berechnung/` | Lastfallrechnung (Python) und Ergebnisse |
 | `cad/` | STEP-Modell und SolidWorks-Makro |
 | `ansys/` | Skripte für Mechanical, Topologie und Ermüdung (Ansys-Exporte nicht enthalten) |
+| `abaqus/` | Balkenmodell: Skripte, Eingabedateien, Kurvendaten (ODB nicht enthalten) |
 | `zeichnung/` | Zeichnung als PDF und PNG |
 | `bilder/` | Ergebnisbilder |
 
@@ -180,6 +214,8 @@ python querlenker_last.py
 **Diagramme:** `python netzstudie_diagramm.py` (Matplotlib) und `python lastschema.py` (zusätzlich CadQuery), jeweils im Ordner `berechnung/`.
 
 Die Ausgabe enthält LF0 bis LF6 (Fahrzeugachsen) und schreibt `ergebnis.json`. In CAD-Achsen gilt (x, y, z) = (Fx, Fz, −Fy) der Kraft auf den Lenker. Die ausgegebene Größe `FBJ` ist die Gegenkraft (Lenker auf Radträger) und hat das umgekehrte Vorzeichen.
+
+**Abaqus-Balkenmodell:** In Abaqus/CAE über File → Run Script `abaqus/ql_abaqus.py` ausführen (rechnet alle Jobs), danach `abaqus/ql_bilder.py` für die Einzelbilder. Arbeitsordner ist `05_Abaqus` unter `QUERLENKER_DIR`. Die Pfadzeile wurde für das Repository angepasst und so nicht erneut ausgeführt. Das Kurvendiagramm erzeugt `python berechnung/riks_diagramm.py`.
 
 **Netzstudie und LF5/LF6 (Ansys 2027 R1 Student):**
 
