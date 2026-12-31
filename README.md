@@ -150,7 +150,7 @@ Verformung 5-fach überhöht, grau ist die unverformte Lage. Die Farbe zeigt die
 
 **Grenzen:** Die Fließkurve (260 MPa bis 310 MPa bei 0,06) und die Vorkrümmung sind Annahmen. Augen und Nabe sind nicht abgebildet; dort treten die örtlichen Spannungen auf, und nach dem Solidmodell wird dort viel früher die Streckgrenze erreicht. λ ist deshalb **kein** Sicherheitsbeiwert des Bauteils.
 
-Skripte und Eingabedateien: [`abaqus/`](abaqus/), Kurvendaten: [`abaqus/ergebnisse/`](abaqus/ergebnisse/).
+Skripte und Eingabedateien: [`abaqus/`](abaqus/), Kurvendaten: [`abaqus/ergebnisse/`](abaqus/ergebnisse/). Ausgewertet wird nur bis u = 15 mm. Die Datei für LF3 enthält dahinter einen Ausreißer (λ = 22,36 bei 28,7 mm), der kein Ergebnis ist.
 
 ## Studie: Schmiedeentwurf v4 aus der Topologieoptimierung
 
