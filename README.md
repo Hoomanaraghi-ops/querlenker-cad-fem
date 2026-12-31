@@ -132,15 +132,15 @@ Zusätzlich sind die beiden Schenkel von v3.1 als Balken abgebildet (Abaqus Lear
 | LF5 | 0,192 | −4943 | +6086 |
 | LF6 | 0,444 | −10218 | +15116 |
 
-(+ Zug, − Druck.) Bei LF1 liefert das Ansys-Solidmodell 0,461 mm statt 0,386 mm.
+(+ Zug, − Druck.) Bei LF1 liefert das Ansys-Solidmodell 0,461 mm statt 0,386 mm; das Balkenmodell liegt rund 16,3 % darunter. Die Abweichung kann unter anderem auf die vereinfachte Abbildung der Anschlussbereiche zurückzuführen sein. Dies wurde nicht einzeln untersucht.
 
 **Nichtlinear** (Riks, Plastizität, Vorkrümmung 0,5 mm)
 
-| Lastfall | erste Plastizität λ | Tragfähigkeit λ | Verhalten im Modell |
+| Lastfall | erste Plastizität λ | Maximal erreichter Lastfaktor λ im Auswertungsbereich | Verhalten im Modell |
 |---|---|---|---|
 | LF1 | 8,4–8,8 | 9,7 (Maximum, danach Abfall) | hinterer Schenkel (Druck) knickt in der Lenkerebene |
-| LF3 | 6,9–7,4 | 8,7 bei 15 mm, noch leicht steigend | vorderer Schenkel (Zug) fließt |
-| LF6 | 7,1–7,6 | 8,3 bei 15 mm, noch leicht steigend | hinterer Schenkel (Zug) fließt |
+| LF3 | 6,9–7,4 | 8,7 am Ende des Bereichs, noch leicht steigend | vorderer Schenkel (Zug) fließt |
+| LF6 | 7,1–7,6 | 8,3 am Ende des Bereichs, noch leicht steigend | hinterer Schenkel (Zug) fließt |
 
 ![Last-Verschiebungs-Kurven](bilder/abaqus_riks.png)
 
@@ -150,7 +150,7 @@ Verformung 5-fach überhöht, grau ist die unverformte Lage. Die Farbe zeigt die
 
 **Grenzen:** Die Fließkurve (260 MPa bis 310 MPa bei 0,06) und die Vorkrümmung sind Annahmen. Augen und Nabe sind nicht abgebildet; dort treten die örtlichen Spannungen auf, und nach dem Solidmodell wird dort viel früher die Streckgrenze erreicht. λ ist deshalb **kein** Sicherheitsbeiwert des Bauteils.
 
-Skripte und Eingabedateien: [`abaqus/`](abaqus/), Kurvendaten: [`abaqus/ergebnisse/`](abaqus/ergebnisse/). Ausgewertet wird nur bis u = 15 mm. Die Datei für LF3 enthält dahinter einen Ausreißer (λ = 22,36 bei 28,7 mm), der kein Ergebnis ist.
+Skripte und Eingabedateien: [`abaqus/`](abaqus/), Kurvendaten: [`abaqus/ergebnisse/`](abaqus/ergebnisse/). Ausgewertet werden alle Punkte mit u ≤ 15,3 mm (15 mm zuzüglich Toleranz für den letzten Rechenschritt). Die Datei für LF3 enthält dahinter einen Ausreißer (λ = 22,36 bei 28,7 mm), der kein Ergebnis ist.
 
 ## Studie: Schmiedeentwurf v4 aus der Topologieoptimierung
 
