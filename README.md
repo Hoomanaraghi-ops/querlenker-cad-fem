@@ -76,11 +76,29 @@ Lokale Verfeinerung mit Einflusskugeln (r = 4 mm) an vier Spannungsspitzen, sons
 | 0,5 mm | 101 548 | 99,7 | 145,7 | 155,8 | 184,4 |
 
 - **Konvergiert:** die Verschiebung am Traggelenk (0,464 mm) und die Spitze oben am hinteren Auge (ca. 100 MPa).
-- **Nicht konvergiert:** unten am hinteren Auge und an der Nabe. Das Verhalten spricht für eine Spannungssingularität an scharfen Innenkanten; durch eine Ausrundung nachgewiesen ist das noch nicht.
+- **Nicht konvergiert:** unten am hinteren Auge und an der Nabe. Das Verhalten spricht für eine Spannungssingularität an scharfen Innenkanten; für die Nabe bestätigt das die Studie v3.3 unten.
 - Beim feinsten Netz liegt der höchste Wert bei 184 MPa (LF3, S = 1,41) bzw. 211 MPa (LF6, S = 1,23), Tendenz steigend.
-- Nächster Schritt: Radien an diesen Kanten modellieren und neu rechnen. LF2 und LF4 wurden nicht verfeinert.
+- LF2 und LF4 wurden nicht verfeinert. Die Ausrundung an der Nabe ist in der folgenden Studie v3.3 untersucht.
 
 ![Vergleichsspannung LF6](bilder/v31_mises_LF6.png)
+
+## Studie v3.3: Radien an der Nabe
+
+Gegenüber v3.1 sind nur die zwei scharfen Innenkanten an der Nabe mit **R5** ausgerundet (Masse praktisch unverändert, 1,41 kg). Gleiche Netzstudie, Vergleichsspannung in MPa bei 0,5 mm Elementgröße in der Kugel:
+
+| Stelle | v3.1 LF1 / LF3 / LF6 | v3.3 LF1 / LF3 / LF6 |
+|---|---|---|
+| Nabe, ausgerundete Kante | 155,8 / 184,4 / 141,4 | 95,3 / 112,3 / 88,1 |
+| Hinteres Auge, oben | 99,7 / 100,1 / 144,3 | 99,8 / 100,1 / 144,4 |
+| Hinteres Auge, unten | 145,7 / 146,3 / 211,0 | 149,4 / 149,9 / 216,2 |
+
+- **Nabe:** Die Spannung an der untersuchten Stelle ändert sich jetzt kaum noch mit der Elementgröße (LF3: 111,3 / 109,8 / 111,9 / 110,6 / 112,3 MPa von 2,0 bis 0,5 mm). Die Singularität ist dort beseitigt.
+- **Offen, hinteres Auge unten:** Die Spannung steigt weiter. Höchster berechneter Wert 216 MPa (LF6), das entspricht S = 1,20, also genau der Grenze, mit steigender Tendenz. Der Nachweis ist dort **nicht** erbracht.
+- **Offen, unteres Ende der Nabenrundung:** Schon im Grundnetz tritt dort das Maximum von LF1 (119 MPa) und LF3 (140 MPa) auf. Diese Stelle wurde nicht lokal verfeinert.
+- Ein zusätzlicher Versuch mit R2 an der hinteren Augenkante hat die Spannung dort nicht gesenkt (LF6: 234 MPa) und wurde verworfen.
+- Verschiebung am Traggelenk und Beullastfaktoren (LF1, LF5, LF6) sind praktisch unverändert.
+
+v3.1 bleibt der Stand der Zeichnung und der Ermüdungsrechnung. v3.3 ist eine Netz- und Geometriestudie ([STEP](cad/Querlenker_v3_3.STEP), [Makro](cad/Querlenker_Radien_v33.bas)).
 
 ## Beullastfaktoren
 
@@ -127,7 +145,7 @@ Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Rad
 - Nur Simulation, keine Bauteilversuche.
 - Gummi-Metall-Buchsen sind nicht modelliert.
 - Der Ermüdungsnachweis ist vereinfacht und **kein vollständiger FKM-Nachweis**.
-- An zwei scharfen Innenkanten konvergiert die Spannung nicht (siehe Netzstudie).
+- Am hinteren Auge unten konvergiert die Spannung nicht; an der Nabe ist das nur in der Studie v3.3 an der untersuchten Stelle behoben.
 - Die Handrechnung wurde an v3 durchgeführt und für v3.1 nicht wiederholt.
 - LF5 und LF6 sind nicht in der Ermüdungsrechnung enthalten.
 - Die Zeichnung ist ein Entwurf, nicht freigegeben und ohne Schmiedeschrägen. Normangaben sind vor einer Verwendung zu prüfen.
@@ -160,4 +178,6 @@ Die Ausgabe enthält LF0 bis LF6 (Fahrzeugachsen) und schreibt `ergebnis.json`. 
 3. `ansys/ql_netz_lastfaelle.py` und `ansys/ql_netz_start.wbjn` nach `03_Ansys\v3_1_netz_lf5\` kopieren.
 4. In Workbench: Datei → Skripterstellung → Skriptdatei ausführen → `ql_netz_start.wbjn`.
 
-Die übrigen Mechanical-Skripte lesen denselben Arbeitsordner, haben aber keine Startdatei im Repository. Die Umstellung auf `QUERLENKER_DIR` wurde noch nicht in Ansys getestet. Die Ansys-Exporte für die Ermüdungsrechnung sind nicht enthalten.
+Dieser Ablauf wurde in einem leeren Arbeitsordner getestet und lieferte die Werte oben. Für die Studie v3.3 entsprechend: `cad/Querlenker_v3_3.STEP` nach `02_SolidWorks\v3_3\`, `ansys/ql_v33_netz_lastfaelle.py` und `ansys/ql_v33_netz_start.wbjn` nach `03_Ansys\v3_3_netz\`.
+
+Die übrigen Mechanical-Skripte lesen denselben Arbeitsordner, haben aber keine Startdatei im Repository und wurden nach der Umstellung auf `QUERLENKER_DIR` nicht erneut ausgeführt. Die Ansys-Exporte für die Ermüdungsrechnung sind nicht enthalten.

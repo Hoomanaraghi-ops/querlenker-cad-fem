@@ -1,0 +1,30 @@
+# encoding: utf-8
+import traceback, os
+ROOT = os.environ.get("QUERLENKER_DIR", r"C:\Querlenker")
+import System
+System.Environment.SetEnvironmentVariable("QUERLENKER_DIR", ROOT)
+os.environ["QUERLENKER_DIR"] = ROOT
+OUT = os.path.join(ROOT, r"03_Ansys\v3_3_netz")
+def L(s):
+    f = open(OUT + r"\wb_log.txt", "a"); f.write(str(s) + "\n"); f.close()
+try:
+    if os.path.exists(OUT + r"\Querlenker_v3_3_netz.wbpj"): raise Exception("Projekt existiert bereits, nichts ueberschrieben")
+    L("Start v3_3_netz")
+    Reset()
+    sys1 = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+    mat = sys1.GetContainer(ComponentName="Engineering Data").CreateMaterial(Name="AW6082T6")
+    mat.CreateProperty(Name="Density").SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    el = mat.CreateProperty(Name="Elasticity", Behavior="Isotropic")
+    el.SetData(Variables=["Young's Modulus"], Values=[["70000 [MPa]"]])
+    el.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    sys1.GetContainer(ComponentName="Geometry").SetFile(FilePath=os.path.join(ROOT, r"02_SolidWorks\v3_3\Querlenker_v3_3.STEP"))
+    Save(FilePath=OUT + r"\Querlenker_v3_3_netz.wbpj", Overwrite=True)
+    model = sys1.GetContainer(ComponentName="Model")
+    model.Refresh()
+    model.Edit()
+    L("Mechanical offen")
+    model.SendCommand(Language="Python", Command=open(OUT + r"\ql_v33_netz_lastfaelle.py").read())
+    Save(Overwrite=True)
+    L("Gespeichert")
+except:
+    L(traceback.format_exc())
