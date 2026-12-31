@@ -37,6 +37,10 @@ LF5 und LF6 decken Längskräfte nach vorn ab. LF5 nutzt die Achslastverlagerung
 
 Fahrzeugdaten und Anschlusspunkte sind Annahmen und stehen in [`berechnung/querlenker_last.py`](berechnung/querlenker_last.py).
 
+![Lagerung und Lastfälle](bilder/lastfaelle_randbedingungen.png)
+
+Randbedingungen im FEM-Modell: An Vorder- und Hinterlager sind die Verschiebungen der Bohrungsmitten null, die Drehungen frei. Das Traggelenk ist nur vertikal gehalten, dort greift die Kraft des jeweiligen Lastfalls an. Die Pfeile zeigen die Kraftanteile in der Draufsicht; die kleinen Vertikalanteile sind nicht dargestellt.
+
 ## Vorgehen
 
 1. **Lastenheft und Lastfälle** – Gleichgewicht am Radträger mit Python.
@@ -92,13 +96,17 @@ Gegenüber v3.1 sind nur die zwei scharfen Innenkanten an der Nabe mit **R5** au
 | Hinteres Auge, oben | 99,7 / 100,1 / 144,3 | 99,8 / 100,1 / 144,4 |
 | Hinteres Auge, unten | 145,7 / 146,3 / 211,0 | 149,4 / 149,9 / 216,2 |
 
-- **Nabe:** Die Spannung an der untersuchten Stelle ändert sich jetzt kaum noch mit der Elementgröße (LF3: 111,3 / 109,8 / 111,9 / 110,6 / 112,3 MPa von 2,0 bis 0,5 mm). Die Singularität ist dort beseitigt.
+- **Nabe:** An der untersuchten Stelle ist die Vergleichsspannung nach der Ausrundung praktisch netzunabhängig (LF3: 110–112 MPa bei 2,0 bis 0,5 mm).
 - **Offen, hinteres Auge unten:** Die Spannung steigt weiter. Höchster berechneter Wert 216 MPa (LF6), das entspricht S = 1,20, also genau der Grenze, mit steigender Tendenz. Der Nachweis ist dort **nicht** erbracht.
 - **Offen, unteres Ende der Nabenrundung:** Schon im Grundnetz tritt dort das Maximum von LF1 (119 MPa) und LF3 (140 MPa) auf. Diese Stelle wurde nicht lokal verfeinert.
 - Ein zusätzlicher Versuch mit R2 an der hinteren Augenkante hat die Spannung dort nicht gesenkt (LF6: 234 MPa) und wurde verworfen.
 - Verschiebung am Traggelenk und Beullastfaktoren (LF1, LF5, LF6) sind praktisch unverändert.
 
 v3.1 bleibt der Stand der Zeichnung und der Ermüdungsrechnung. v3.3 ist eine Netz- und Geometriestudie ([STEP](cad/Querlenker_v3_3.STEP), [Makro](cad/Querlenker_Radien_v33.bas)).
+
+![Vergleichsspannung über Elementgröße](bilder/netzkonvergenz.png)
+
+An der ausgerundeten Nabenkante und am hinteren Auge oben bleibt die Spannung bei feinerem Netz praktisch gleich. Am hinteren Auge unten steigt sie weiter an und erreicht bei 0,5 mm fast die zulässige Grenze; dort gibt es noch keinen belastbaren Wert. Daten: [`berechnung/netzstudie.csv`](berechnung/netzstudie.csv).
 
 ## Beullastfaktoren
 
@@ -168,6 +176,8 @@ Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Rad
 cd berechnung
 python querlenker_last.py
 ```
+
+**Diagramme:** `python netzstudie_diagramm.py` (Matplotlib) und `python lastschema.py` (zusätzlich CadQuery), jeweils im Ordner `berechnung/`.
 
 Die Ausgabe enthält LF0 bis LF6 (Fahrzeugachsen) und schreibt `ergebnis.json`. In CAD-Achsen gilt (x, y, z) = (Fx, Fz, −Fy) der Kraft auf den Lenker. Die ausgegebene Größe `FBJ` ist die Gegenkraft (Lenker auf Radträger) und hat das umgekehrte Vorzeichen.
 
