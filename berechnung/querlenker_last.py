@@ -76,7 +76,7 @@ def solve(F):
     mo=np.cross(G['CP']-G['BJ'],Fc)+np.cross(G['TRo']-G['BJ'],S3*d3)+np.cross(G['T']-G['BJ'],T)
     assert np.linalg.norm(mo)<1e-4, mo
     return dict(S_VL=S1,S_HL=S2,S_TR=S3,T=T,F_BJ_on_arm=-FBJ,
-                F_VL_on_body=-S1*(-d1)*1, F_HL_on_body=S2*d2*0)
+                F_VL_on_body=-S1*d1, F_HL_on_body=-S2*d2)
 if __name__=="__main__":
     out={}
     cs=cases(P)
