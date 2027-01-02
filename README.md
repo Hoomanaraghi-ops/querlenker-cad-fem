@@ -110,9 +110,11 @@ An der ausgerundeten Nabenkante und am hinteren Auge oben bleibt die Spannung be
 
 ### Elastoplastische Analyse LF6 (v3.3)
 
-Die elastische Auswertung (216 MPa, S = 1,20) beruht auf gemittelten Knotenspannungen. Beim 0,5-mm-Netz zeigt der erste gespeicherte Zustand mit lokaler plastischer Dehnung bereits bei λ = 0,9 einen positiven Wert. Bis λ = 1,5 bleibt die maximale plastische Vergleichsdehnung unter 0,07 %.
+Die elastische Auswertung (216 MPa, S = 1,20) beruht auf gemittelten Knotenspannungen. Beim 0,5-mm-Netz ist erstmals bei λ = 0,9 eine lokale plastische Dehnung im gespeicherten Lastverlauf erkennbar. Bis λ = 1,5 bleibt die maximale plastische Vergleichsdehnung unter 0,07 %.
 
 Bei Spitzenlast ändert sich die maximale Verschiebung beim Verfeinern von 0,7 auf 0,5 mm um nur 0,015 %, die maximale plastische Dehnung dagegen um rund 33 %. Nach Entlastung verbleiben am Bauteil maximal 0,500 bzw. 0,436 µm. **Die lokale Dehnung ist weiterhin netzabhängig.**
+
+Das Kräftegleichgewicht bei λ = 1,5 wurde für beide Netze im Rahmen der jeweiligen Ausgabegenauigkeit bestätigt. An der kritischen Ecke treffen zwei einspringende Kanten aufeinander. In v3.2 rundete R2 nur die längere Kante aus. [Kantenprüfung und Entwurfsidee für v3.4](portfolio/README.md#kantenprüfung-am-hinteren-lagerauge)
 
 [Auswertung mit Detailansichten, Kraftbilanz und Grenzen](portfolio/README.md) · [Excel](portfolio/LF6_Vergleich_v2.xlsx) · [Netzvergleich](portfolio/LF6_Netzvergleich.svg)
 
@@ -213,7 +215,7 @@ Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Rad
 
 ## Reproduzierbarkeit
 
-Für die elastoplastische LF6-Studie wurde der Lauf mit 0,5 mm nach einem Abbruch im Batchbetrieb manuell in Mechanical gelöst. Die folgenden Anleitungen beziehen sich auf die übrigen Berechnungen. [Details zur Datenherkunft](portfolio/README.md#herkunft-der-ergebnisse-und-reproduzierbarkeit)
+Für die elastoplastische LF6-Studie wurde der Lauf mit 0,5 mm nach einem Abbruch im Batchbetrieb manuell in Mechanical gelöst. Das Archiv mit Ergebnissen ließ sich ohne Neuberechnung wiederherstellen. Der automatisierte Lauf bleibt offen. Die folgenden Anleitungen beziehen sich auf die übrigen Berechnungen. [Details zur Datenherkunft](portfolio/README.md#herkunft-der-ergebnisse-und-reproduzierbarkeit)
 
 **Lastfälle (ohne Ansys):** benötigt Python 3 mit NumPy.
 

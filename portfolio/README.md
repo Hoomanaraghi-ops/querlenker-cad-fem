@@ -38,7 +38,7 @@ Nach der Entlastung liegt das Maximum der verbleibenden Verschiebung am hinteren
 
 Der automatisierte Lauf mit 0,5 mm Netzweite brach beim Einlesen von SOLID187 ab. Die Ergebnisse für dieses Netz stammen aus dem anschließenden manuellen Lauf in Ansys Mechanical. Für alle 45 gespeicherten Zustände stimmen die drei Maximalwerte und die Verschiebungen am Pilotknoten 102656 in `h05.csv` mit den exportierten CSV-Dateien überein.
 
-Das erneute Öffnen der kopierten Projektdateien mit gespeicherten Ergebnissen steht noch aus. Auch die automatisierte Berechnung wurde bisher nicht erfolgreich reproduziert. Dieses Paket dokumentiert die Auswertung und enthält keine Workbench-Projektdateien.
+**Archivprüfung vom 02.01.2027 laut Projektprotokoll.** Das lokale Archiv `03_Ansys/v3_3_plast_LF6/LF6_h0p5.wbpz` wurde als `LF6_h0p5_restored.wbpj` wiederhergestellt. Ohne Neuberechnung waren der Status „Fertig“, die Lagerreaktionen und die Ergebnisse bei 3 s ablesbar (maximale plastische Vergleichsdehnung 0,00063764 mm/mm, maximale Restverschiebung 0,00043592 mm). Der automatisierte Lauf ist weiterhin nicht reproduziert. Die Ursache der SOLID187-Meldung ist ungeklärt. Das Archiv ist lokal gespeichert und nicht Teil des Repositories.
 
 ## Kräftegleichgewicht bei Spitzenlast
 
@@ -50,7 +50,18 @@ Für h = 0,7 mm und λ = 1,5 (2 s) wurden die Reaktionen aus `netz_log.txt` mit 
 | Lager VL + HL | −14 719,497 | −166,473 | 3 994,501 |
 | Summe | 0,003 | 0,027 | 0,001 |
 
-Der Betrag der Restkraft beträgt rund **0,027 N**. Der Vergleich umfasst nur die Kräfte an diesem Lastpunkt. Die Momentenbilanz und die Kraftbilanz für h = 0,5 mm sind noch offen.
+Der Betrag der Restkraft beträgt rund **0,027 N**.
+
+Lagerreaktionen bei λ = 1,5 (t = 2 s), 0,5 mm, auf fünf Stellen abgelesen in Mechanical:
+
+| | Fx [N] | Fy [N] | Fz [N] |
+|---|---:|---:|---:|
+| Aufgebrachte Last (1,5 × LF6) | 14719,5 | 166,5 | −3994,5 |
+| Lager VL | −2500,1 | 628,93 | −15091 |
+| Lager HL | −12219 | −795,4 | 19086 |
+| Summe | 0,4 | 0,03 | 0,5 |
+
+Aus den gerundeten Anzeigewerten ergibt sich ein Restkraftbetrag von **0,64 N**. Das Kräftegleichgewicht ist für beide Netze bei Spitzenlast innerhalb der jeweiligen Ausgabegenauigkeit erfüllt. Die Restbeträge eignen sich wegen der unterschiedlichen Rundung nicht zum Vergleich der Netzqualität. Die Momentenbilanz bleibt offen. [Ablesewerte für 0,5 mm als CSV](kraftbilanz_h05.csv)
 
 ## Grenzen
 
@@ -72,8 +83,21 @@ Beide Ansichten verwenden dieselbe Skala von 0 bis 0,00063837 mm/mm. Der dunkelb
 
 Bei 0,5 mm zeigen 192 von 102 655 Knoten positive plastische Vergleichsdehnungen, bei Nennlast sind es 14. Diese Knotenzahlen erlauben keine Bestimmung des plastifizierten Volumens.
 
-Das Maximum liegt an einer scharfen Kante am Übergang zum hinteren Lagerauge. Da es bei Netzverfeinerung von 0,7 auf 0,5 mm um 33 % steigt, ist eine geometrisch bedingte Singularität wahrscheinlich, aber noch nicht nachgewiesen. Der Maximalwert gilt daher nicht als netzkonvergent. Zur Prüfung ist eine Netzstudie mit ausgerundeter Kante (v3.4) vorgesehen.
+## Kantenprüfung am hinteren Lagerauge
+
+Die STEP-Prüfung mit OpenCascade vom 02.01.2027 ordnet das Dehnungsmaximum der Ecke bei **X = −200,000 mm, Y = −122,196 mm, Z = 411,052 mm** zu. Die Winkel sind auf der Materialseite gemessen.
+
+| Stand | Lange Kante in X-Richtung | Stufenkante |
+|---|---|---|
+| v3.1 und v3.3 | scharf, ca. 43 mm, 230° | scharf, ca. 4,3 mm, 270° |
+| v3.2 | mit R2 ausgerundet | scharf, ca. 5,2 mm, 270° |
+
+Die verbleibende Stufenkante könnte erklären, warum R2 in v3.2 die Spannung nicht senkte. Der Anstieg der maximalen plastischen Dehnung um rund 33 % bei Netzverfeinerung ist mit einer geometrisch bedingten Singularität vereinbar. Zwei Netzweiten reichen für einen Nachweis nicht aus.
+
+**Vorschlag für v3.4 (offen).** Die Stufe konstruktiv beseitigen oder beide Kanten gemeinsam ausrunden. In v3.2 ließen sich R3 bis R5 an der langen Kante nicht realisieren. Anschließend LF6 mit 0,7 und 0,5 mm bei unverändertem Lastverlauf und Materialmodell erneut rechnen und mit v3.3 vergleichen.
+
+### Weitere Ergebnisse für v3.3
 
 Bei 2 s liegen die Maxima der Vergleichsspannung und der plastischen Vergleichsdehnung an unterschiedlichen Knoten (2526 und 2512). Nach Entlastung beträgt die Verschiebung am Pilotknoten 102656 rund 0,00000633 mm. Dieser sehr kleine numerische Restwert ist ohne Toleranzstudie physikalisch nicht belastbar.
 
-Die CSV-Dateien enthalten je 45 Zustände. Die plastische Dehnung ist in mm/mm angegeben, die Verschiebungen in mm. Die Lagerreaktionen für 0,7 mm sind separat in der Kraftbilanz dokumentiert.
+Die CSV-Dateien enthalten je 45 Zustände. Die plastische Dehnung ist in mm/mm angegeben, die Verschiebungen in mm. Die Lagerreaktionen beider Netze sind separat für die Spitzenlast dokumentiert.
