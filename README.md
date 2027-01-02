@@ -108,6 +108,14 @@ v3.1 bleibt der Stand der Zeichnung und der Ermüdungsrechnung. v3.3 ist eine Ne
 
 An der ausgerundeten Nabenkante und am hinteren Auge oben bleibt die Spannung bei feinerem Netz praktisch gleich. Am hinteren Auge unten steigt sie weiter an und erreicht bei 0,5 mm fast die zulässige Grenze; dort gibt es noch keinen belastbaren Wert. Daten: [`berechnung/netzstudie.csv`](berechnung/netzstudie.csv).
 
+### Elastoplastische Analyse LF6 (v3.3)
+
+Die elastische Auswertung (216 MPa, S = 1,20) beruht auf gemittelten Knotenspannungen. Beim 0,5-mm-Netz zeigt der erste gespeicherte Zustand mit lokaler plastischer Dehnung bereits bei λ = 0,9 einen positiven Wert. Bis λ = 1,5 bleibt die maximale plastische Vergleichsdehnung unter 0,07 %.
+
+Bei Spitzenlast ändert sich die maximale Verschiebung beim Verfeinern von 0,7 auf 0,5 mm um nur 0,015 %, die maximale plastische Dehnung dagegen um rund 33 %. Nach Entlastung verbleiben am Bauteil maximal 0,500 bzw. 0,436 µm. **Die lokale Dehnung ist weiterhin netzabhängig.**
+
+[Auswertung mit Detailansichten, Kraftbilanz und Grenzen](portfolio/README.md) · [Excel](portfolio/LF6_Vergleich_v2.xlsx) · [Netzvergleich](portfolio/LF6_Netzvergleich.svg)
+
 ## Beullastfaktoren
 
 Lineares Beulen; angegeben ist der betragsmäßig kleinste Faktor λ.
@@ -199,10 +207,13 @@ Die Netze sind nicht gleich (31 953 bzw. 114 644 Knoten, jeweils 2 mm an den Rad
 | `cad/` | STEP-Modell und SolidWorks-Makro |
 | `ansys/` | Skripte für Mechanical, Topologie und Ermüdung (Ansys-Exporte nicht enthalten) |
 | `abaqus/` | Balkenmodell: Skripte, Eingabedateien, Kurvendaten (ODB nicht enthalten) |
+| [`portfolio/`](portfolio/) | Elastoplastische LF6-Studie v3.3 mit je 45 gespeicherten Zuständen, CSV, Excel und Konturen |
 | `zeichnung/` | Zeichnung als PDF und PNG |
 | `bilder/` | Ergebnisbilder |
 
 ## Reproduzierbarkeit
+
+Für die elastoplastische LF6-Studie wurde der Lauf mit 0,5 mm nach einem Abbruch im Batchbetrieb manuell in Mechanical gelöst. Die folgenden Anleitungen beziehen sich auf die übrigen Berechnungen. [Details zur Datenherkunft](portfolio/README.md#herkunft-der-ergebnisse-und-reproduzierbarkeit)
 
 **Lastfälle (ohne Ansys):** benötigt Python 3 mit NumPy.
 
